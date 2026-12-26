@@ -1,0 +1,10 @@
+Except where noted below, the text, prompts, screenshots and video in this repository
+are licensed under the Creative Commons Attribution 4.0 International licence (CC BY
+4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: "Fire Rescue — documentation", https://github.com/imsarah/fire-rescue
+
+Sound clips named in docs/credits.md are CC0 1.0 (public domain dedication). The
+Unreal Engine project itself is not distributed in this repository; its own licence
+files (MIT for code and Blueprints, CC BY 4.0 for assets) travel with it when
+published.
