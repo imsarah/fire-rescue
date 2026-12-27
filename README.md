@@ -15,14 +15,19 @@ them), plus the contract prompt as it evolved (11 versions), the public projects
 borrows from, the quality loop that drove the look, a round-by-round scoreboard, and
 the build log from first prompt to playable demo.
 
-**Play it:** [Windows build — `FireRescue-Windows.zip` (440 MB)](https://github.com/imsarah/fire-rescue/releases/latest)
-— unzip and run `FireRescue.exe`; or the WebAssembly + WebGPU build (release zip, or the
-hosted page linked in the release).
+**Play it:**
+
+- **In the browser:** <https://firerescue.sarahyung.com> — the WebAssembly + WebGPU build,
+  playable now (Chrome or Edge with WebGPU; ~165 MB on the first load, then cached).
+- **On Windows:** [Windows build — `FireRescue-Windows.zip` (440 MB)](https://github.com/imsarah/fire-rescue/releases/latest)
+  — unzip and run `FireRescue.exe`.
 
 ![Review cameras after the quality loop](screenshots/contact_sheet.jpg)
 
-**Gameplay:** [`media/gameplay_720p.mp4`](media/gameplay_720p.mp4) — 73.5 s, 720p60
-(capture: 1080p60 with sound).
+**Gameplay** — 73.5 s, 720p60, with sound (also a downloadable copy at
+[`media/gameplay_720p.mp4`](media/gameplay_720p.mp4)):
+
+https://github.com/user-attachments/assets/e491f9ce-72a1-4a7a-9929-f4d196ef9cad
 
 ## Numbers
 
