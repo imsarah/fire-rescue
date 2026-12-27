@@ -134,17 +134,39 @@ In a claude.ai chat ("AAA shooter game ideas"), the game was chosen by eliminati
 - 1080p60 H.264 + AAC capture (74 MB), a 720p30 share cut (6.1 MB, 72.4 s).
 - Known: a ~0.1 s stutter at 30.6 s, before entering the apartment, in both takes.
 
-## 2026-12-26/27 — browser (Wasm) export attempt — blocked
+## 2026-12-27 — bed and sofa rebuilds (user feedback)
 
-- UE 5.9 ships an experimental **Wasm** platform (WebAssembly + WebGPU, mobile
-  renderer). Needs: the Epic Launcher's `platform_Wasm` module (4.6 GB), Emscripten
-  6.0.10, Git + Git LFS; a separate copy of the project with click-to-start and a test
-  server that sends COOP/COEP headers.
-- Git 2.56.1 + LFS, emsdk 6.0.10 and the web copy were all set up. **Blocker:** the
-  launcher refuses to change modules while an Unreal Editor holds the files ("An
-  Unreal Editor is using these files. Close it and try again.") — and the editor is
-  the only remote channel into the PC. Exact clicks and the dialog path are in
-  `web-export.md`.
+- The user asked for a more realistic bed and said the sofa looked fake. The blind
+  critic preferred the rebuilt bed by 93%: **bed 4 → 7** (29,257 triangles, 2K
+  textures) — chipped steel-tube frame, bolts, rubber feet, a 6 cm sag, creased
+  sheet, flattened seamed pillow, bunched wool blanket.
+- The sofa took four tries (two wins at 62% and 60%), the fourth kept: sofa round
+  score **5.5** (30,347 triangles) — stuffed cushions with piping, a sitting dent, a
+  torn arm showing foam, cloth turning from clean to black char.
+- Both rounds were captured in the web copy (the editor was on it at the time), then
+  copied into the main project and the eight review cameras re-shot.
+
+## 2026-12-27 — video 2, docs refresh
+
+- Same game, new 1080p60 H.264 + AAC capture (79 MB, 73.5 s) and a 720p60 share cut
+  (22.8 MB, 73.5 s) — human-paced bot, win at 64.0 s, the new sofa and bed in shot.
+  The 0.1 s stutter did not come back.
+
+## 2026-12-27 — browser (Wasm) build: packaged and playable
+
+- The launcher's Wasm module (4.6 GB, 16,305 files) finished installing once the
+  editor was closed. `BuildCookRun` for Wasm Shipping took 4m14s, 0 errors →
+  `FireRescueWebOut` (64 files, 384 MB).
+- First boot in Edge 159 (WebGPU on): everything ran — HUD, air timer, fail screen —
+  except the whole 3D view was solid magenta.
+- **Cause:** `M_FR_PP_Smoke` and `M_FR_PP_Thermal` call a 3-argument
+  `SceneTextureLookup()` that exists only on the desktop shading path; on WebGPU the
+  shader compiled to an empty one and both run every frame. **Fix:** two WebGPU-safe
+  variants of those materials in the web copy only (`tools/web/fix/web_01_postprocess.py`).
+- Verified in Edge at 1600×900 with real key + mouse input: full rescue to "People
+  saved 1 of 1", thermal shows the survivor behind the door, 60 fps steady (worst
+  frame 67 ms). Still weak: flat orange-brown right at the fires; thin lines on the
+  door in thermal; sound and Chrome not tested.
 
 ## Status (2026-12-27)
 
@@ -156,10 +178,12 @@ In a claude.ai chat ("AAA shooter game ideas"), the game was chosen by eliminati
 - [x] Stage 6 (quality loop) — frozen at round score 6 (best 6.5)
 - [x] Stage 7 (sound) — 32 CC0 clips
 - [x] Loop B (whole-run flow)
-- [x] Gameplay video
+- [x] Gameplay video (video 2, 73.5 s 1080p60 + sound)
+- [x] Bed and sofa rebuilds after user feedback
+- [x] Browser (Wasm) build — plays start to ending in Edge on the PC; hosted: see README
 - [ ] Listening test by a person (10-point check list)
 - [ ] Git + Git LFS in the Unreal project, fresh-clone release check
-- [ ] Browser (Wasm) build — blocked on the launcher module (see `web-export.md`)
+- [ ] Stage 8 final test on the finished build, Stage 9 release check
 
 ## Open questions / knobs
 

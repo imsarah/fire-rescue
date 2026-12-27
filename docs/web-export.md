@@ -1,9 +1,10 @@
 # Playing FireRescue in a browser (UE 5.9 Wasm export) — guide for later
 
-> **Update 2026-12-26:** Git and Emscripten 6.0.10 are installed. The missing piece is the engine's own Wasm platform:
-> Epic Launcher > Library > 5.9 > Options > tick web / Wasm (4.89 GB). Visual Studio is probably not needed. See PROGRESS.md.
+> **Current state, 2026-12-27:** the web build exists and plays from start to ending in Edge on the gaming PC (deferred
+> web renderer; on the forward fallback only the hallway, mouse look and thermal were checked). Start it with `G:/UE5/FireRescueWebOut/Play_FireRescue.bat`. It is not hosted anywhere. Not tested: sound,
+> Chrome, other computers. Visual Studio and a C++ class were not needed: the content-only project packages as it is.
 
-Status: **not done yet** — written 2026-12-27 as a checklist. UE 5.9 (10 Dec 2026) added an
+Status: **built and playable locally, not hosted** — sections 1 to 6 were written before the build, as a checklist. UE 5.9 (10 Dec 2026) added an
 experimental web target: WebAssembly (`Wasm` platform) + WebGPU. No third-party plugins. Chrome on
 Windows is the reference browser; iPhone / Android work where the browser has WebGPU.
 Sources: Epic "Packaging your project for WebAssembly" + release notes + TweakTown / Wccftech coverage.
@@ -80,14 +81,14 @@ Saved in `Config/DefaultEngine.ini` under `[/Script/WasmTargetPlatform.WasmTarge
   *Audio Thread (single-threaded)* in Wasm settings (Threading and Sound > iOS).
 
 ## Checklist when you decide to do it
-- [ ] Git + VS C++ workload + emsdk 6.0.10 installed and verified on the PC
-- [ ] Copy of the project created; one C++ class added; AllToolsets editor-only
-- [ ] Wasm settings set (title, Click start, Block phones)
-- [ ] Shipping Wasm build packaged
+- [x] Git, emsdk 6.0.10 and the Wasm module installed on the PC (VS not installed; SDK check still to run)
+- [x] Copy of the project created (no C++ class needed)
+- [x] Wasm settings set (title, Click start, Block phones)
+- [x] Shipping Wasm build packaged
 - [ ] Hosted with HTTPS + isolation headers; `crossOriginIsolated === true`
-- [ ] Web look pass done on the copy; desktop build untouched
+- [ ] Web look pass on the copy (round 1 done: magenta fixed, desktop untouched; colour near the fires still flat)
 
-## Update 2026-12-27: the launcher's real path (found while driving the desktop by script)
+## The launcher's real path, already done (only needed again after a reinstall)
 - No "Options" item exists in the Epic Games Launcher 0.139: open **Develop > Tools**, click the
   three-dot next to the Unreal Engine 5.9 Launch button -> **Manage modules and plugins**. The
   dialog has Modules and Plugins tabs; scroll to **TARGET PLATFORM** and the card is called
@@ -104,3 +105,21 @@ Saved in `Config/DefaultEngine.ini` under `[/Script/WasmTargetPlatform.WasmTarge
   awareness reports 2048x1152 (virtualised). CEF buttons expose TogglePattern (platform_Wasm) and
   InvokePattern (Modify). Helper scripts used: tools/web_install_wasm*.ps1,
   tools/web_quit_and_watch*.py (log in Saved/web_install*.log on the PC).
+
+## If the 3D view is solid magenta (fixed 2026-12-27)
+- **Cause:** a post-process material with a Custom node that calls `SceneTextureLookup(uv, id, filtered)`. That version
+  exists only on the desktop shading path. For the web the shader fails, the packager replaces it with an empty one and
+  still reports success.
+- **Fix:** call `SceneTextureLookupCommon(Parameters, uv, id, filtered)`. It works on desktop and web. Do not read GBuffer
+  textures (world normal, base colour) either: the forward web renderer has none. Thermal now gets its normal from depth.
+- **How to spot it:** search the package log for `stub`. The warning appears only the first time a shader is compiled; later
+  packages take it from the cache without a word.
+- **Script:** `tools/web/fix/web_01_postprocess.py`, run on the web copy with
+  `UnrealEditor-Cmd <project> -run=pythonscript -script=<file> -AllowCommandletRendering` (it fails with `-nullrhi`).
+- **After copying the desktop project again**, run that script again: the desktop materials still use the old call.
+
+## Testing the web build
+- `?tier=forward` or `?tier=deferred` picks the renderer; `?debug=1` shows an overlay with frame rate and engine lines.
+- `tools/web/test/cdp.js` plays the page through Edge's remote debugging port and saves screenshots and the console log. Use
+  a throwaway browser profile with `--disable-extensions --disable-sync`, otherwise Edge pulls in your own extensions.
+- Quick test packages can skip Brotli with `"-AdditionalPackageOptions=-WasmNoBrotli"` (not tried yet).

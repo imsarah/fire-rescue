@@ -15,8 +15,8 @@ a round-by-round scoreboard, and the build log from first prompt to playable dem
 
 ![Review cameras after the quality loop](screenshots/contact_sheet.jpg)
 
-**Gameplay:** [`media/gameplay_720p.mp4`](media/gameplay_720p.mp4) — 72 s, 1280×720,
-30 fps (capture: 1080p60).
+**Gameplay:** [`media/gameplay_720p.mp4`](media/gameplay_720p.mp4) — 73.5 s, 720p60
+(capture: 1080p60 with sound).
 
 ## Numbers
 
@@ -25,22 +25,24 @@ a round-by-round scoreboard, and the build log from first prompt to playable dem
 | Engine | Unreal Engine 5.9, First Person template, driven through the editor's MCP server |
 | Builder | Claude Code CLI 2.1.358 · `claude-opus-5-6` · `--effort medium`, headless |
 | Machine | one Windows PC, RTX 5070 12 GB, 24 threads |
-| Frame time | 11.4–12.0 ms median at 1080p (worst 15.1 ms), uncapped PIE |
-| Playtime | bot run 37.6 s; a person at a normal pace 61–64 s |
+| Frame time | 10.0–10.8 ms median at 1080p (worst 13.8 ms), uncapped PIE |
+| Playtime | bot run 39–40 s; a person at a normal pace 61–64 s |
+| Browser build | UE 5.9 Wasm (WebGPU): runs in Edge at 60 fps, whole rescue played |
 | Models | ≤ 20, all from headless Blender 5.3 Python scripts |
 | Survivor | MakeHuman / MPFB2 (CC0), 79,184 triangles |
 | Sound | 32 clips, all CC0 1.0 — see [`docs/credits.md`](docs/credits.md) |
-| Look score | baseline 1 → best quality round **6.5**, frozen at **6** (scale: 5 = good game asset, 7 = good but clearly CG, 9 = could pass for a photo) |
+| Look score | baseline 1 → best quality round **6.5**, frozen at **6**; after user feedback bed **4 → 7**, sofa round **5.5** (scale: 5 = good game asset, 7 = good but clearly CG, 9 = could pass for a photo) |
 
 ## Read in this order
 
 1. [`docs/FIRE_CONTRACT.md`](docs/FIRE_CONTRACT.md) — the prompt (final version, 11.5 KB).
-2. [`docs/prompts/`](docs/prompts/README.md) — all 11 versions and what changed between them.
-3. [`docs/references.md`](docs/references.md) — the three public projects the method borrows from.
-4. [`docs/how-to-run.md`](docs/how-to-run.md) — requirements, the MCP setup, exact commands.
-5. [`docs/progress.md`](docs/progress.md) — the build log.
-6. [`docs/scoreboard.md`](docs/scoreboard.md) — every quality round, every critic verdict.
-7. [`docs/web-export.md`](docs/web-export.md) — notes on Unreal 5.9's experimental Wasm (browser) target.
+2. [`docs/method.md`](docs/method.md) — **how to reuse this method on your own project** with a small budget.
+3. [`docs/prompts/`](docs/prompts/README.md) — all 11 versions and what changed between them.
+4. [`docs/references.md`](docs/references.md) — the three public projects the method borrows from.
+5. [`docs/how-to-run.md`](docs/how-to-run.md) — requirements, the MCP setup, exact commands.
+6. [`docs/progress.md`](docs/progress.md) — the build log.
+7. [`docs/scoreboard.md`](docs/scoreboard.md) — every quality round, every critic verdict.
+8. [`docs/web-export.md`](docs/web-export.md) — the Unreal 5.9 experimental Wasm (browser) build, step by step.
 
 ## The method in 60 seconds
 
@@ -72,10 +74,11 @@ a round-by-round scoreboard, and the build log from first prompt to playable dem
 - **Plateau:** by stage 6 the survivor swaps were coin-flips (53% / 47%). When two
   rounds of the same area split that way, the critic is guessing — we froze the look at
   its best round and spent the time on sound instead.
-- **Blocked:** the experimental UE 5.9 Wasm (browser) target needs the Epic Launcher's
-  `platform_Wasm` component (4.6 GB), which cannot be modified while an Unreal Editor
-  holds the files. Notes and the exact launcher path are in
-  [`docs/web-export.md`](docs/web-export.md).
+- **Browser build:** the experimental UE 5.9 Wasm (WebGPU) target does work — it
+  needed the launcher's `platform_Wasm` component (4.6 GB, installable only with the
+  editor closed) and two post-process materials rewritten for WebGPU (their
+  `SceneTextureLookup` call only exists on the desktop path, and on the web they
+  turned the whole view magenta). Notes in [`docs/web-export.md`](docs/web-export.md).
 
 ## Screenshots
 
@@ -90,8 +93,9 @@ a round-by-round scoreboard, and the build log from first prompt to playable dem
 | ![Apartment](screenshots/CAM_07_Apartment.png) | ![Survivor](screenshots/CAM_08_Survivor.png) |
 | The apartment | The survivor |
 
-`contact_sheet.jpg` above is the same eight cameras from the last quality round;
-`before_after_example.jpg` is one blind A/B sheet from the loop.
+`contact_sheet.jpg` above is the same eight cameras re-shot after the bed and sofa
+rebuilds; `before_after_example.jpg` (sofa) and `bed_before_after.jpg` are blind A/B
+sheets from those rounds.
 
 ## Not this repo
 

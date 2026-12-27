@@ -450,3 +450,25 @@ Critic (fresh, judged the run before the fixes): fire + smoke 6.5, light 7, hall
 Lower than stage 6 (6 to 6.5) with unchanged looks: this critic saw the whole run, including the escort close ups and the exterior, which the 8 views never show. No A/B this round.
 Fixed: warning before the door-break flare 0.8 to 2.2 s, no overlapping warnings at the break, crouch hint for any real fire, no flares after the end, hint flicker, knocking after being found, ending with the survivor in the picture. Kept (tests pass, backup loopb-a). Not re-scored.
 Proven: BreakFlareWarn 2.2, HintDelay .35, WarnHintRange 480, EndingTurnDelay .35.
+
+## After the freeze — the bed round (bed1, 2026-12-27): WON, kept
+
+- User feedback: the bed looked fake. Rebuilt whole: bent-tube steel frame with rails, brackets, bolts, spring strips, rubber feet and chipped enamel; a ticking mattress with about 6 cm sag; loose sheet, striped pillow and wool blanket, each a cloth simulation lying on the one below; the foot corner burnt. 29,257 triangles, 2K textures.
+- Judged from four new fixed bedroom views on top of the usual eight (the burning furniture in view 07 is the sofa, not the bed).
+- Fresh critic, blind A/B: 93% sure for the new version. Bed 7 (old 4). Round score 6 (motion).
+- Critic, worst first: the burn at the foot is a thin glowing line, char fades like an airbrush; hard dark patches on the sheet read as holes; pillow plump with no head dent; blanket folds thick and rubbery.
+- Tests: bot win 39.4 s, 0 flares; fail and restart pass. Frame median 10.0–10.8 ms.
+
+## After the freeze — the sofa rounds (2026-12-27): sofa4 kept
+
+| Round | Against | Sofa new / old | Result | Change |
+|---|---|---|---|---|
+| sofa1 | old sofa | 5.5 / 6.5 | lost (62%) | full rebuild; cushions flat like boards |
+| sofa2 | old sofa | 6.5 / 5.5 | won (62%) | stuffed cushions, small creases, dirtier cloth |
+| sofa3 | sofa2 | 5.5 / 6.5 | lost (62%) | good black char, bad faded stripes and edge |
+| sofa4 | sofa2 | 6.5 / 6 | won (60%), kept | cloth of sofa2 + char of sofa3 + solid foam lump |
+
+- sofa4: 30,347 triangles, one 2K set. Round score 5.5 (motion) — fire+smoke 6.5, light 7.5, hallway+door 7.5, apartment+props 6.5, gloves+axe 7.5, thermal 7, survivor 6.5, sofa 6.5.
+- Left, worst first: the burnt seat is a thin hard crust with punched holes like cement; char stops at the cushion seam; the base and feet get lost in black; the stripes are too regular.
+- All margins were narrow (60–62%) — the new sofa is not a clear win.
+- Tests: bot win 40.4 s, 0 flares; fail and restart pass. Frame median 9.5–10.7 ms.
