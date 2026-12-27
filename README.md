@@ -35,6 +35,7 @@ https://github.com/user-attachments/assets/e491f9ce-72a1-4a7a-9929-f4d196ef9cad
 |---|---|
 | Engine | Unreal Engine 5.9, First Person template, driven through the editor's MCP server |
 | Builder | Claude Code CLI 2.1.358 · `claude-opus-5-6` · `--effort medium`, headless |
+| Time | **13.3 h** of Claude Code work across 28 runs, Dec 25–27 (NZ time) |
 | Machine | one Windows PC, RTX 5070 12 GB, 24 threads |
 | Frame time | 10.0–10.8 ms median at 1080p (worst 13.8 ms), uncapped PIE |
 | Playtime | bot run 39–40 s; a person at a normal pace 61–64 s |
