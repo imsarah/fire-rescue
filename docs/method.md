@@ -67,7 +67,7 @@ not know which one is new.
 
 ## 4. What the loop actually cost, and when to stop
 
-- About 100 scored rounds, each one change at a time; most rounds are a few minutes
+- About 70 scored rounds, each one change at a time; most rounds are a few minutes
   of machine time. Nothing was spent on fancier tools.
 - **Stop when the critic guesses.** Two rounds on the same area split 53% / 47%: that
   is noise, not a win. We froze the look at its best round and spent the time on
